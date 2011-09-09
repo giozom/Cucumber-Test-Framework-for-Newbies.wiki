@@ -228,35 +228,35 @@ I assume that you have the same project structure mentioned in here
 2. Create a new "features\support\lib\configuration.rb" files to load the config.yml
 
 
-require 'yaml'
+    require 'yaml'
 
-class Configuration
-  def self.[] key
-    @@config[key]
-  end
+    class Configuration
+      def self.[] key
+        @@config[key]
+      end
 
-  def self.load name
-    @@config = nil
-    io = File.open( File.dirname(__FILE__) + "/../config.yml" )
-    YAML::load_documents(io) { |doc| @@config = doc[name] }
-    raise "Could not locate a configuration named \"#{name}\"" unless @@config
-  end
+      def self.load name
+        @@config = nil
+        io = File.open( File.dirname(__FILE__) + "/../config.yml" )
+        YAML::load_documents(io) { |doc| @@config = doc[name] }
+        raise "Could not locate a configuration named \"#{name}\"" unless @@config
+      end
 
-  def self.[]= key, value
-    @@config[key] = value
-  end
+      def self.[]= key, value
+        @@config[key] = value
+      end
 
-end
+    end
 
-raise "Please set the TEST_ENV environment variable" unless ENV['TEST_ENV']
-Configuration.load(ENV['TEST_ENV'])
+    raise "Please set the TEST_ENV environment variable" unless ENV['TEST_ENV']
+    Configuration.load(ENV['TEST_ENV'])
 
 
 3. Add the following lines in your "features\support\env.rb" file
 
-require File.dirname(__FILE__) + '/patches/capybara'; 
-require File.dirname(__FILE__) + '/lib/configuration';
-BASE_URL = Configuration["base_url"]
+    require File.dirname(__FILE__) + '/patches/capybara'; 
+    require File.dirname(__FILE__) + '/lib/configuration';
+    BASE_URL = Configuration["base_url"]
 
 
 4. Now modify "features\step_definitions\search_steps.rb"
@@ -264,23 +264,21 @@ BASE_URL = Configuration["base_url"]
 Change
 
 
-Given /^I am on the main google search$/ do
-  visit "http://www.google.com&quot;
-end
-
+    Given /^I am on the main google search$/ do
+      visit "http://www.google.com&quot;
+    end
 
 to
 
-
-Given /^I am on the main google search$/ do
-  visit "#{BASE_URL}"
-end
+    Given /^I am on the main google search$/ do
+      visit "#{BASE_URL}"
+    end
 
 
 5. Now before you run the project you just need to set the TEST_ENV
 
 
-set test_env=google_australia
+    set test_env=google_australia
 
 
 This will run your test againts www.google.com.au. If you set the test_env=google_singapore then
