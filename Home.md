@@ -15,7 +15,7 @@ There are different ways of setting up a cucumber test framework this is simply 
 ***
 
 
-### STEP 1: Setting up Cucumber Automation
+### STEP 1: Setting up Cucumber Automation if using **Windows**
 
 #### Steps by Steps guide to Setup Cucumber automation test using Selenium webdriver in Ruby
 
@@ -57,7 +57,7 @@ You might want to read more about Cucumber, Steps definitions, and Page Models b
 
 ### Create a new file called "env.rb" under "features/support" and add the following:
 
-    require 'spec/expectations'
+    require 'rspec/expectations'
     require 'uri'
     require 'net/http'
 
