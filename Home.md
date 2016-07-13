@@ -4,7 +4,7 @@
 
 ***
 Special Thanks to my good mate Bagas Ananta for writing this on his blog
-Authors: Giovanni Arsenius and Bagas Ananta
+Authors: Giovanni and Bagas Ananta
 Description: Steps by Steps instructions to setup a basic cucumber test framework to help with regression testing
 
 Note:
